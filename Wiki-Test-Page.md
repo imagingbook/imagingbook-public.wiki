@@ -18,3 +18,7 @@ try (ProgressMonitor m = new ProgressBarMonitor(filter)) {
     filter.applyTo(ip);
 }
 ```
+
+## Mathematics
+
+Inline math: $a+b$
