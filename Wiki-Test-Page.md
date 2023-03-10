@@ -21,4 +21,4 @@ try (ProgressMonitor m = new ProgressBarMonitor(filter)) {
 
 ## Mathematics
 
-Inline math: $a+b$
+Inline math: $a+ \frac{b}{4}$
