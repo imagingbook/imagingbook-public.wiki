@@ -4,7 +4,6 @@ Two-dimensional Images in Java/ImageJ are typically stored as 1D arrays of pixel
 i.e., pixels in a horizontal line are stored next to each other. 
 The purpose of `GridIndexer2D` is to perform efficient transformation between 2D image coordinates and indexes
 into the associated 1D pixel array, taking care of out-of-bounds pixel coordinates.
-
 The key method of `GridIndexer2D` is
 ```
 int getIndex(int u, int v)
@@ -30,8 +29,11 @@ Given an image in the form of an ImageJ `ImageProcessor` object `ip` and some
 GridIndexer2D indexer = GridIndexer2D.create(ip, obs);
 ```
 Possible values for `obs` (enum type `OutOfBoundsStrategy`) are `DefaultValue`, `NearestBorder`, `MirrorImage` and `ThrowException`.
+The argument to `obs` may be `null`, in which case the default strategy (`OutOfBoundsStrategy.NearestBorder`) is used.
 Example:
 ```java
+import imagingbook.common.image.GridIndexer2D;
+
 ImageProcessor ip = new ByteProcessor(500, 400);
 GridIndexer2D indexer = GridIndexer2D.create(ip, OutOfBoundsStrategy.MirrorImage);
 int i = indexer.getIndex(503, -10);  // this should alsways yield a valid pixel index
