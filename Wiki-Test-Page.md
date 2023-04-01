@@ -19,6 +19,10 @@ try (ProgressMonitor m = new ProgressBarMonitor(filter)) {
 }
 ```
 
-## Mathematics
+## Mathematics (see [here](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions))
 
 Inline math: $a+ \frac{b}{4}$
+
+Display math:
+
+$$ f(x) = x^2.$$
