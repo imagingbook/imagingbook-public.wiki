@@ -15,7 +15,7 @@ $i = w \cdot v + u$ (given $0 \leq u < w$, $0 \leq v < h$).
 For positions *outside* the image the result depends on the specified `OutOfBoundsStrategy`,
 implemented by the concrete subclasses of `GridIndexer2D`. For any coordinates ($u,v$) outside the image bounds,
 
-* `DefaultValueIndexer`: returns index $-1$, indicating that a (predefined) default pixel value should be used;
+* `DefaultValueIndexer`: returns index $-1$, indicating that a default pixel value (typ. zero) should be used;
 * `NearestBorderIndexer`: returns the index of the closest pixel on the image border;
 * `MirrorImageIndexer`: returns the index of the pixel mirrored at the image border;
 * `PeriodicImageIndexer`: returns the index of a repetitive image (periodic in x/y);
