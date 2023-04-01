@@ -17,7 +17,7 @@ given $0 \leq u < w$ and $0 \leq v < h$.
 For positions *outside* the image the result depends on the specified `OutOfBoundsStrategy`,
 implemented by the concrete subclasses of `GridIndexer2D`. For coordinates ($u,v$) outside the image bounds,
 
-* `ZeroValueIndexer`: returns index $-1$, indicating that a (predefined) default pixel value should be used;
+* `DefaultValueIndexer`: returns index $-1$, indicating that a (predefined) default pixel value should be used;
 * `NearestBorderIndexer`: returns the index of the closest pixel on an image border;
 * `MirrorImageIndexer`: returns the index of the pixel mirrored at the image border;
 * `ExceptionIndexer`: throws an exception.
@@ -29,17 +29,19 @@ Given an image in the form of an ImageJ `ImageProcessor` object `ip` and some
 ```java
 GridIndexer2D indexer = GridIndexer2D.create(ip, obs);
 ```
-Possible values for `obs` (enum type `OutOfBoundsStrategy`) are `ZeroValues`, `NearestBorder`, `MirrorImage` and `ThrowException`.
+Possible values for `obs` (enum type `OutOfBoundsStrategy`) are `DefaultValue`, `NearestBorder`, `MirrorImage` and `ThrowException`.
 Example:
 ```java
 ImageProcessor ip = new ByteProcessor(500, 400);
 GridIndexer2D indexer = GridIndexer2D.create(ip, OutOfBoundsStrategy.MirrorImage);
-int i = indexer.getIndex(503, -10);  // this should yield a valid pixel index
+int i = indexer.getIndex(503, -10);  // this should alsways yield a valid pixel index
 int p = ((int[]) ip.getPixels())[i];
 ```
 
+## Notes
+
 A given image may be associated with multiple indexers.
 Instances of `GridIndexer2D` do not hold any image data themselves, they just perform the indexing task. 
-This is used, for example, inside class `PixelPack`, which serves as a universal image container.
+This is used, for example, inside class [`PixelPack`](PixelPack), which serves as a universal image container.
 
 
