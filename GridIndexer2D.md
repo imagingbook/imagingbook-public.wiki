@@ -1,9 +1,16 @@
 Two-dimensional Images in Java/ImageJ are typically stored as 1D arrays of pixels arranged in row-major order,
 i.e., pixels in a horizontal line are stored next to each other. 
-The purpose of `GridIndexer2D` is to perform the transformation between 2D image coordinates and indexes
-into the associated 1D pixel array. 
+The purpose of `GridIndexer2D` is to perform efficient transformation between 2D image coordinates and indexes
+into the associated 1D pixel array, taking care of out-of-bounds pixel coordinates.
 
 ## Creating a `GridIndexer2D`
+
+Given an image in the form of an ImageJ `ImageProcessor` object `ip` and some 
+`OutOfBoundsStrategy` `obs`, the associated indexer can be created by
+```java
+GridIndexer2D indexer = GridIndexer2D.create(ip, obs);
+```
+Possible values for `obs` are `ZeroValues`, `NearestBorder`, `MirrorImage` and `ThrowException`.
 
 Its key method is
 ```
