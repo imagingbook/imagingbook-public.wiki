@@ -9,11 +9,20 @@ ImageJ:
 * `FloatProcessor` (32-bit float, scalar-valued),
 * `ColorProcessor` (3x8-bit unsigned integer, vector-valued). 
 
-For all read and write operations `ImageAccessor` uses pixel data of type `float[]` only, either containing a
-single element (for scalar-valued images) or three elements (for color images).
+`ImageAccessor` uses pixel data of type `float[]` for all read and write operations, either containing a
+*single* element (for scalar-valued images) or multiple elements (for vector-valued pixels, e.g., in color images).
+An `ImageAccessor` is always linked to a particular image and duplicates no pixel data.
+Upon instantiation, each `ImageAccessor` is also assigned a specific [`OutOfBoundsStrategy`](OutOfBoundsStrategy)
+and [`InterpolationMethod`](InterpolationMethod).
+
+
+## Creation And Usage
+
 
 A generic {@link ImageAccessor} is created, e.g., by {@link #create(ImageProcessor)}, which returns an instance of
-{@link ByteAccessor}, {@link ShortAccessor}, {@link FloatAccessor} or {@link RgbAccessor}. {@link ImageAccessor}
+{@link ByteAccessor}, {@link ShortAccessor}, {@link FloatAccessor} or {@link RgbAccessor}. 
+
+{@link ImageAccessor}
 itself can access any ImageJ image using the methods {@link #getPix(int, int)}, {@link #getPix(double, double)} for
 retrieving pixel values and {@link #setPix(int, int, float[])} to modify pixel values.
 
