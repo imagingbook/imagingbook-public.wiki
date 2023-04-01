@@ -50,6 +50,7 @@ This is used, for example, inside class [`PixelPack`](PixelPack), which serves a
 
 ## See Also
 
-* [`PixelPack`](PixelPack)
+* [`OutOfBoundsStrategy`](OutOfBoundsStrategy)
 * [`ImageAccessor`](ImageAccessor)
+* [`PixelPack`](PixelPack)
 
