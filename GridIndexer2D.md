@@ -32,7 +32,7 @@ Possible values for `obs` (enum type `OutOfBoundsStrategy`) are `DefaultValue`, 
 `PeriodicImage` and `ThrowException`.
 The argument to `obs` may be `null`, in which case the default strategy (`OutOfBoundsStrategy.NearestBorder`) is used.
 
-## Example:
+## Example
 ```java
 import imagingbook.common.image.GridIndexer2D;
 ...
