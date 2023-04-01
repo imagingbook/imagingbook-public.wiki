@@ -9,8 +9,8 @@ ImageJ:
 * `FloatProcessor` (32-bit float, scalar-valued),
 * `ColorProcessor` (3x8-bit unsigned integer, vector-valued). 
 
-`ImageAccessor` uses pixel data of type `float[]` for all read and write operations, either containing a
-*single* element (for scalar-valued images) or multiple elements (for vector-valued pixels, e.g., in color images).
+`ImageAccessor` transfers pixel data for *all* read and write operations as values of type `float[]`, either containing a
+*single* element (on scalar-valued images) or multiple elements (for vector-valued pixels, e.g., on color images).
 An `ImageAccessor` is always linked to a particular image and duplicates no pixel data.
 Upon instantiation, each `ImageAccessor` is also assigned a specific [`OutOfBoundsStrategy`](OutOfBoundsStrategy)
 and [`InterpolationMethod`](InterpolationMethod).
