@@ -3,10 +3,10 @@
 The enum type `OutOfBoundsStrategy` defines the following options for handling 
 pixel coordinates that are outside the image:
 
-* `DefaultValue`: Replace out-of-bound image pixels by some default value.
-* `NearestBorder`: Replace out-of-bound image pixels with the nearest border pixel.
-* `MirrorImage`: Replicate the image by mirroring at its borders.
-* `PeriodicImage`: Replicate the image by periodic repetition.
+* `DefaultValue`: Replace out-of-bounds pixels by some default value.
+* `NearestBorder`: Replace out-of-bounds pixels with the nearest border pixel.
+* `MirrorImage`: Treat the image as being infinitely mirrored at its borders.
+* `PeriodicImage`: Treat the image as repeating ininitely in x/y directions.
 * `ThrowException`: Throw an exception when out-of-boundary coordinates are accessed.
 
 ## See Also
