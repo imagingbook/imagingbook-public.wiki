@@ -1,18 +1,11 @@
+## Purpose and Use
+
 Two-dimensional Images in Java/ImageJ are typically stored as 1D arrays of pixels arranged in row-major order,
 i.e., pixels in a horizontal line are stored next to each other. 
 The purpose of `GridIndexer2D` is to perform efficient transformation between 2D image coordinates and indexes
 into the associated 1D pixel array, taking care of out-of-bounds pixel coordinates.
 
-## Creating a `GridIndexer2D`
-
-Given an image in the form of an ImageJ `ImageProcessor` object `ip` and some 
-`OutOfBoundsStrategy` `obs`, the associated indexer can be created by
-```java
-GridIndexer2D indexer = GridIndexer2D.create(ip, obs);
-```
-Possible values for `obs` are `ZeroValues`, `NearestBorder`, `MirrorImage` and `ThrowException`.
-
-Its key method is
+The key method of `GridIndexer2D` is
 ```
 int getIndex(int u, int v)
 ```
@@ -28,17 +21,25 @@ implemented by the concrete subclasses of `GridIndexer2D`. For coordinates ($u,v
 * `NearestBorderIndexer`: returns the index of the closest pixel on an image border;
 * `MirrorImageIndexer`: returns the index of the pixel mirrored at the image border;
 * `ExceptionIndexer`: throws an exception.
- 
 
+## Creating a `GridIndexer2D`
+
+Given an image in the form of an ImageJ `ImageProcessor` object `ip` and some 
+`OutOfBoundsStrategy` `obs`, the associated indexer is created by
+```java
+GridIndexer2D indexer = GridIndexer2D.create(ip, obs);
+```
+Possible values for `obs` (enum type `OutOfBoundsStrategy`) are `ZeroValues`, `NearestBorder`, `MirrorImage` and `ThrowException`.
+Example:
+```java
+ImageProcessor ip = new ByteProcessor(500, 400);
+GridIndexer2D indexer = GridIndexer2D.create(ip, OutOfBoundsStrategy.MirrorImage);
+int i = indexer.getIndex(503, -10);  // this should yield a valid pixel index
+int p = ((int[]) ip.getPixels())[i];
+```
+
+A given image may be associated with multiple indexers.
 Instances of `GridIndexer2D` do not hold any image data themselves, they just perform the indexing task. 
 This is used, for example, inside class `PixelPack`, which serves as a universal image container.
 
 
-
-```java
-ImageProcessor ip = ... // any image
-GenericFilter filter = new TschumperleDericheFilter();
-try (ProgressMonitor m = new ProgressBarMonitor(filter)) {
-    filter.applyTo(ip);
-}
-```
