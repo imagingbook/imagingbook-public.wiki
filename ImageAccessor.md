@@ -1,1 +1,32 @@
- 
+## Purpose
+
+An **image accessor** is a wrapper around some `ImageProcessor` object that provides unified (read and write) access
+to its pixels values. This abstract class defines unified access methods to all 4 types of images available in
+ImageJ: 
+
+* `ByteProcessor` (8-bit unsigned integer, scalar-valued), 
+* `ShortProcessor` (16-bit signed integer, scalar-valued), 
+* `FloatProcessor` (32-bit float, scalar-valued),
+* `ColorProcessor` (3x8-bit unsigned integer, vector-valued). 
+
+For all read and write operations `ImageAccessor` uses pixel data of type `float[]` only, either containing a
+single element (for scalar-valued images) or three elements (for color images).
+
+A generic {@link ImageAccessor} is created, e.g., by {@link #create(ImageProcessor)}, which returns an instance of
+{@link ByteAccessor}, {@link ShortAccessor}, {@link FloatAccessor} or {@link RgbAccessor}. {@link ImageAccessor}
+itself can access any ImageJ image using the methods {@link #getPix(int, int)}, {@link #getPix(double, double)} for
+retrieving pixel values and {@link #setPix(int, int, float[])} to modify pixel values.
+
+In addition, the accessors for scalar-valued images ({@link ByteAccessor}, {@link ShortAccessor},
+{@link FloatAccessor}) provide the methods {@link ScalarAccessor#getVal(int, int)},
+{@link ScalarAccessor#getVal(double, double)} and {@link ScalarAccessor#setVal(int, int, float)} to read and write
+scalar-valued pixels passed as single {@code float} values. <br> The methods {@link #getPix(double, double)} and
+{@link ScalarAccessor#getVal(double, double)} perform interpolation at non-integer coordinates using the specified
+{@link InterpolationMethod}.
+
+
+## See Also
+
+A related concept for providing unified access to images is {@link PixelPack}, which copies all pixel data to
+internal {@code float} arrays. In contrast to {@link PixelPack}, {@link ImageAccessor} does not duplicate any data
+but reads and writes the original {@link ImageProcessor} pixel data directly.
