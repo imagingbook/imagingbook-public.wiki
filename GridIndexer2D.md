@@ -10,15 +10,15 @@ int getIndex(int u, int v)
 ```
 This is a simple task if the specified pixel coordinates are *inside* the underlying image: for
 an image of size $w \times h$, the 1D pixel index for some position $u,v$ is
-$i = w \cdot v + u$,
-given $0 \leq u < w$ and $0 \leq v < h$.
+$i = w \cdot v + u$ (given $0 \leq u < w$, $0 \leq v < h$).
 
 For positions *outside* the image the result depends on the specified `OutOfBoundsStrategy`,
-implemented by the concrete subclasses of `GridIndexer2D`. For coordinates ($u,v$) outside the image bounds,
+implemented by the concrete subclasses of `GridIndexer2D`. For any coordinates ($u,v$) outside the image bounds,
 
 * `DefaultValueIndexer`: returns index $-1$, indicating that a (predefined) default pixel value should be used;
-* `NearestBorderIndexer`: returns the index of the closest pixel on an image border;
+* `NearestBorderIndexer`: returns the index of the closest pixel on the image border;
 * `MirrorImageIndexer`: returns the index of the pixel mirrored at the image border;
+* `PeriodicImageIndexer`: returns the index of a repetitive image (periodic in x/y);
 * `ExceptionIndexer`: throws an exception.
 
 ## Creating a `GridIndexer2D`
@@ -28,16 +28,18 @@ Given an image in the form of an ImageJ `ImageProcessor` object `ip` and some
 ```java
 GridIndexer2D indexer = GridIndexer2D.create(ip, obs);
 ```
-Possible values for `obs` (enum type `OutOfBoundsStrategy`) are `DefaultValue`, `NearestBorder`, `MirrorImage` and `ThrowException`.
+Possible values for `obs` (enum type `OutOfBoundsStrategy`) are `DefaultValue`, `NearestBorder`, `MirrorImage`,
+`PeriodicImage` and `ThrowException`.
 The argument to `obs` may be `null`, in which case the default strategy (`OutOfBoundsStrategy.NearestBorder`) is used.
-Example:
+
+## Example:
 ```java
 import imagingbook.common.image.GridIndexer2D;
-
+...
 ImageProcessor ip = new ByteProcessor(500, 400);
 GridIndexer2D indexer = GridIndexer2D.create(ip, OutOfBoundsStrategy.MirrorImage);
-int i = indexer.getIndex(503, -10);  // this should alsways yield a valid pixel index
-int p = ((int[]) ip.getPixels())[i];
+int i = indexer.getIndex(503, -10);   // this should alsways yield a valid pixel index
+int p = ((int[]) ip.getPixels())[i];  // access the 1D pixel array
 ```
 
 ## Notes
