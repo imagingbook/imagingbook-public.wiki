@@ -5,7 +5,7 @@ i.e., pixels in a horizontal line are stored next to each other.
 The purpose of `GridIndexer2D` is to perform efficient transformation between 2D image coordinates and indexes
 into the associated 1D pixel array, taking care of out-of-bounds pixel coordinates.
 The key method of `GridIndexer2D` is
-```
+```java
 int getIndex(int u, int v)
 ```
 This is a simple task if the specified pixel coordinates are *inside* the underlying image: for
@@ -48,4 +48,8 @@ A given image may be associated with multiple indexers.
 Instances of `GridIndexer2D` do not hold any image data themselves, they just perform the indexing task. 
 This is used, for example, inside class [`PixelPack`](PixelPack), which serves as a universal image container.
 
+## See Also
+
+* [`PixelPack`](PixelPack)
+* [`ImageAccessor`](ImageAccessor)
 
