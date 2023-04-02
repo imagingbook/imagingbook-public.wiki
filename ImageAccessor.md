@@ -30,7 +30,9 @@ used. Both can be specified explicitly using method
 ImageAccessor create(ImageProcessor ip,  OutOfBoundsStrategy obs, InterpolationMethod ipm)
 ```
 
-A `ImageAccessor` itself can read pixels from any ImageJ image using method
+Independent of the underlying image type, `ImageAccessor` can read pixels using method
+```java
+float[] getPix(int u, int v)
 ```
 
 for
