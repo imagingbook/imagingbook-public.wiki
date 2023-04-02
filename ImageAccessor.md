@@ -103,6 +103,54 @@ RgbAccessor create(ColorProcessor ip, OutOfBoundsStrategy obs, InterpolationMeth
 
 to read and write the k-th component of pixel vectors passing single `float` values.
 
+
+## Example
+
+This is the `run()` method of ImageJ plugin `Pixel_Interpolation_Demo` (package `Ch22_Pixel_Interpolation`),
+which translates the input image by some continuous distance (dx/dy) and performs interpolation
+for **any** type of image: 
+
+```java
+import ij.ImagePlus;
+import ij.process.ImageProcessor;
+import imagingbook.common.image.OutOfBoundsStrategy;
+import imagingbook.common.image.access.ImageAccessor;
+import imagingbook.common.image.interpolation.InterpolationMethod;
+
+
+    public void run(ImageProcessor source) {
+
+	double dx = 10.50;	// translation parameters
+	double dy = -3.25;
+
+        InterpolationMethod IPM = InterpolationMethod.Bicubic;
+	OutOfBoundsStrategy OBS = OutOfBoundsStrategy.DefaultValue;
+    	    	
+    	final int w = source.getWidth();
+    	final int h = source.getHeight();
+    	
+    	// create the target image (same type as source):
+    	ImageProcessor target = source.createProcessor(w, h);
+    	
+    	// create ImageAccessor's for the source and target  image:
+    	ImageAccessor sa = ImageAccessor.create(source, OBS, IPM);
+    	ImageAccessor ta = ImageAccessor.create(target);
+    	
+    	// iterate over all pixels of the target image:
+    	for (int u = 0; u < w; u++) {	// discrete target position (u,v)
+    		for (int v = 0; v < h; v++) {
+    			double x = u + dx;	// continuous source position (x,y)
+    			double y = v + dy;
+    			float[] val = sa.getPix(x, y);
+    			ta.setPix(u, v, val);	// update target pixel
+    		}
+    	}
+    	
+    	// display the target image:
+    	new ImagePlus("Result", target).show();
+    }
+```
+
 ## See Also
 
 A related concept for providing unified access to images is [PixelPack](PixelPack), which copies all pixel data to
