@@ -68,12 +68,16 @@ The supplied `float` array `val` must contain a single element for scalar-valued
 does not raise an error.
 
 
-In addition, the accessors for scalar-valued images ({@link ByteAccessor}, {@link ShortAccessor},
-{@link FloatAccessor}) provide the methods {@link ScalarAccessor#getVal(int, int)},
-{@link ScalarAccessor#getVal(double, double)} and {@link ScalarAccessor#setVal(int, int, float)} to read and write
-scalar-valued pixels passed as single {@code float} values. <br> The methods {@link #getPix(double, double)} and
-{@link ScalarAccessor#getVal(double, double)} perform interpolation at non-integer coordinates using the specified
-{@link InterpolationMethod}.
+### `ScalarAccessor`
+
+In addition, the accessors for scalar-valued images (`ByteAccessor`, `ShortAccessor`,
+`FloatAccessor`) provide the methods `float getVal(int u, int v)`,
+`ScalarAccessor#getVal(double, double)` and `ScalarAccessor#setVal(int, int, float)` to read and write
+scalar-valued pixels passed as single `float` values. 
+
+The methods `getPix(double, double)` and
+`ScalarAccessor#getVal(double, double)` perform interpolation at non-integer coordinates using the specified
+`InterpolationMethod`.
 
 
 ## See Also
