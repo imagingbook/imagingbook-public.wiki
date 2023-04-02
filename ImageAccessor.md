@@ -108,7 +108,7 @@ to read and write the k-th component of pixel vectors passing single `float` val
 
 This is the `run()` method of ImageJ plugin `Pixel_Interpolation_Demo` (package `Ch22_Pixel_Interpolation`),
 which translates the input image by some continuous distance (dx/dy) and performs interpolation
-for **any** type of image: 
+on **any** type of image: 
 
 ```java
 import ij.ImagePlus;
