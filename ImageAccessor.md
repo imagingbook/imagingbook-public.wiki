@@ -30,10 +30,16 @@ used. Both can be specified explicitly using method
 ImageAccessor create(ImageProcessor ip,  OutOfBoundsStrategy obs, InterpolationMethod ipm)
 ```
 
+### Reading and Writing Pixels
+
 Independent of the underlying image type, `ImageAccessor` can read pixels using method
 ```java
 float[] getPix(int u, int v)
 ```
+The returned `float[]` contains a single element for scalar-valued images and multiple elements
+for vector-valued images. There is no restriction on the coordinates `u`, `v`; pixels outside
+the image are handled according to the specified [OutOfBoundsStrategy](OutOfBoundsStrategy).
+
 
 for
 retrieving pixel values and {@link #setPix(int, int, float[])} to modify pixel values.
