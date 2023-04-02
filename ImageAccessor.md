@@ -64,8 +64,9 @@ Image pixels can be modified using method
 void setPix(int u, int v, float[] val)
 ```
 The supplied `float` array `val` must contain a single element for scalar-valued images or 
-3 elements for color images. Writing to coordinates outside the image has no effect and
-does not raise an error.
+3 elements for color images. 
+Pixel values are automatically clamped to the permissible range.
+Writing to coordinates outside the image has no effect and does not raise an error.
 
 
 ### Scalar Accessors
