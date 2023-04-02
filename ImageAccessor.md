@@ -18,9 +18,17 @@ and [`InterpolationMethod`](InterpolationMethod).
 
 ## Creation And Usage
 
-
-A generic {@link ImageAccessor} is created, e.g., by {@link #create(ImageProcessor)}, which returns an instance of
-{@link ByteAccessor}, {@link ShortAccessor}, {@link FloatAccessor} or {@link RgbAccessor}. 
+A generic `ImageAccessor` is created, e.g., using the static method 
+```java
+ImageAccessor create(ImageProcessor ip)
+```
+which returns, depending upon the concrete type of `ip`, returns an instance of
+`ByteAccessor`, `ShortAccessor`, `FloatAccessor` or `RgbAccessor`, respectively.
+In this case, the default `OutOfBoundsStrategy` and `InterpolationMethod` are
+used. Both can be specified explicitly using method
+```java
+ImageAccessor create(ImageProcessor ip,  OutOfBoundsStrategy obs, InterpolationMethod ipm)
+```
 
 {@link ImageAccessor}
 itself can access any ImageJ image using the methods {@link #getPix(int, int)}, {@link #getPix(double, double)} for
