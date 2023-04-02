@@ -15,6 +15,15 @@ An `ImageAccessor` is always linked to a particular image and duplicates no pixe
 Upon instantiation, each `ImageAccessor` is also assigned a specific [`OutOfBoundsStrategy`](OutOfBoundsStrategy)
 and [`InterpolationMethod`](InterpolationMethod).
 
+## Class Hierarchy
+
+* `ImageAccessor` (abstract)
+   * `ScalarAccessor` (abstract)
+       * `ByteAccessor`
+       * `ShortAccessor`
+       * `Floatccessor`
+   * `VectorAccessor` (abstract)
+       * `RgbAccessor`
 
 ## Creation And Usage
 
@@ -30,7 +39,7 @@ used. Both can be specified explicitly using method
 ImageAccessor create(ImageProcessor ip,  OutOfBoundsStrategy obs, InterpolationMethod ipm)
 ```
 
-### Reading and Writing Pixels
+### Reading Pixels
 
 Independent of the underlying image type, `ImageAccessor` can read pixels using method
 ```java
@@ -48,10 +57,16 @@ returns the **interpolated** pixel value for the continuous position `x` and `y`
 [InterpolationMethod](InterpolationMethod) specified at creation.
 
 
-for
-retrieving pixel values and {@link #setPix(int, int, float[])} to modify pixel values.
+### Writing Pixels
 
-, {@link #getPix(double, double)} 
+Image pixels can be modified using method
+```java
+void setPix(int u, int v, float[] val)
+```
+The supplied `float` array `val` must contain a single element for scalar-valued images or 
+3 elements for color images. Writing to coordinates outside the image has no effect and
+does not raise an error.
+
 
 In addition, the accessors for scalar-valued images ({@link ByteAccessor}, {@link ShortAccessor},
 {@link FloatAccessor}) provide the methods {@link ScalarAccessor#getVal(int, int)},
