@@ -70,15 +70,38 @@ does not raise an error.
 
 ### Scalar Accessors
 
-In addition, `ScalarAccessor`, the superclass to all accessors for scalar-valued images (`ByteAccessor`, `ShortAccessor`,
-`FloatAccessor`), provides the methods 
+`ScalarAccessor` is the abstract superclass to all accessors for scalar-valued images (i.e., `ByteAccessor`, `ShortAccessor`,
+`FloatAccessor`, see [Class Hierarchy](#class-hierarchy)). It defines the static creator method
+```java
+ScalarAccessor create(ImageProcessor ip, OutOfBoundsStrategy obs, InterpolationMethod ipm)
+```
+where `ip` must be of type `ByteProcessor`, `ShortProcessor`, or `FloatProcessor` (otherwise
+an exception is thrown). 
+`ScalarAccessor` also defines the following additional access methods:
 
 * `float getVal(int u, int v)`,
 * `float getVal(double x, double y)`,
 * `void setVal(int u, int v, float)`
 
-to read and write pixels passing single `float` values. 
+to read and write pixels passing single `float` values.
 
+
+### Vector Accessors
+
+`VectorAccessor` is the abstract superclass to vector-valued images (currently `RgbAccessor`only, 
+see [Class Hierarchy](#class-hierarchy)). 
+`VectorAccessor` itself cannot be instatiated, but its (single) subclass `RgbAccessor` can using the 
+static method
+```java
+RgbAccessor create(ColorProcessor ip, OutOfBoundsStrategy obs, InterpolationMethod ipm)
+```
+`VectorAccessor` also defines the following additional access methods:
+
+* `float getVal(int u, int v, int k)`,
+* `float getVal(double x, double y, int k)`,
+* `void setVal(int u, int v, int k, float val)`
+
+to read and write the k-th component of pixel vectors passing single `float` values.
 
 ## See Also
 
