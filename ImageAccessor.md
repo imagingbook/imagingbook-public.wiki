@@ -30,9 +30,13 @@ used. Both can be specified explicitly using method
 ImageAccessor create(ImageProcessor ip,  OutOfBoundsStrategy obs, InterpolationMethod ipm)
 ```
 
-{@link ImageAccessor}
-itself can access any ImageJ image using the methods {@link #getPix(int, int)}, {@link #getPix(double, double)} for
+A `ImageAccessor` itself can read pixels from any ImageJ image using method
+```
+
+for
 retrieving pixel values and {@link #setPix(int, int, float[])} to modify pixel values.
+
+, {@link #getPix(double, double)} 
 
 In addition, the accessors for scalar-valued images ({@link ByteAccessor}, {@link ShortAccessor},
 {@link FloatAccessor}) provide the methods {@link ScalarAccessor#getVal(int, int)},
