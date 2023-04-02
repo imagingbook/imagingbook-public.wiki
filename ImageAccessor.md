@@ -68,20 +68,20 @@ The supplied `float` array `val` must contain a single element for scalar-valued
 does not raise an error.
 
 
-### `ScalarAccessor`
+### Scalar Accessors
 
-In addition, the accessors for scalar-valued images (`ByteAccessor`, `ShortAccessor`,
-`FloatAccessor`) provide the methods `float getVal(int u, int v)`,
-`ScalarAccessor#getVal(double, double)` and `ScalarAccessor#setVal(int, int, float)` to read and write
-scalar-valued pixels passed as single `float` values. 
+In addition, `ScalarAccessor`, the superclass to all accessors for scalar-valued images (`ByteAccessor`, `ShortAccessor`,
+`FloatAccessor`), provides the methods 
 
-The methods `getPix(double, double)` and
-`ScalarAccessor#getVal(double, double)` perform interpolation at non-integer coordinates using the specified
-`InterpolationMethod`.
+* `float getVal(int u, int v)`,
+* `float getVal(double x, double y)`,
+* `void setVal(int u, int v, float)`
+
+to read and write pixels passing single `float` values. 
 
 
 ## See Also
 
-A related concept for providing unified access to images is {@link PixelPack}, which copies all pixel data to
-internal {@code float} arrays. In contrast to {@link PixelPack}, {@link ImageAccessor} does not duplicate any data
-but reads and writes the original {@link ImageProcessor} pixel data directly.
+A related concept for providing unified access to images is [PixelPack](PixelPack), which copies all pixel data to
+internal `float` arrays. In contrast to `PixelPack`, `ImageAccessor` does not duplicate any data
+but reads and writes the original `ImageProcessor` pixel data directly.
