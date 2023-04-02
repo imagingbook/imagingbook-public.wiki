@@ -37,8 +37,15 @@ Independent of the underlying image type, `ImageAccessor` can read pixels using 
 float[] getPix(int u, int v)
 ```
 The returned `float[]` contains a single element for scalar-valued images and multiple elements
-for vector-valued images. There is no restriction on the coordinates `u`, `v`; pixels outside
+for vector-valued images. There is no restriction on the coordinates `u` and `v`; pixels outside
 the image are handled according to the specified [OutOfBoundsStrategy](OutOfBoundsStrategy).
+
+Reading pixels is not constrained to integer coordinates. Method
+```java
+float[] getPix(double x, double y)
+```
+returns the **interpolated** pixel value for the continuous position `x` and `y`, using the
+[InterpolationMethod](InterpolationMethod) specified at creation.
 
 
 for
