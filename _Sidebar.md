@@ -4,7 +4,7 @@
 
 ## Image Processing
 
-* [Image Accessors](Image-Accessors)
+* [Image Accessors](ImageAccessor)
 * [Generic Filters](Generic-Filters)
 * [Integral Images](Integral-Images)
 
