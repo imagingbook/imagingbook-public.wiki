@@ -9,6 +9,35 @@ pixel coordinates that are outside the image:
 * `PeriodicImage`: Treat the image as repeating ininitely in x/y directions.
 * `ThrowException`: Throw an exception when out-of-boundary coordinates are accessed.
 
+## Examples
+
+| Original image |
+| :-----------: |
+| [[images/MortarSmall.png]] |
+
+
+| `DefaultValue` (0) |
+| :-----------: |
+| [[images/OutOfBounds-DefaultValue.png]] |
+
+| `NearestBorder` |
+| :-----------: |
+| [[images/OutOfBounds-NearestBorder.png]] |
+
+| `MirrorImage` |
+| :-----------: |
+| [[images/OutOfBounds-MirrorImage.png]] |
+
+| `PeriodicImage` |
+| :-----------: |
+| [[images/OutOfBounds-PeriodicImage.png]] |
+
+
+
+
+
+
+
 ## See Also
 
 * [`GridIndexer2D`](GridIndexer2D)
