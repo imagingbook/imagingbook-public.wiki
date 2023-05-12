@@ -11,10 +11,8 @@ pixel coordinates that are outside the image:
 
 ## Examples
 
-| Original image |
-| :-----------: |
-| [[images/MortarSmall.png]] |
-
+The following examples show how the original image (marked by the green rectangle) is extended by the
+different out-of-bounds strategies. The resulting *effective images* extend to infinity in all directions.
 
 | `DefaultValue` (0) |
 | :-----------: |
