@@ -10,8 +10,8 @@ int getIndex(int u, int v)
 ```
 This is a simple task if the specified pixel coordinates are *inside* the underlying image: for
 an image of size $w \times h$, the 1D pixel index for some position $(u,v)$ is
-$$i = w \cdot v + u$$
-(given $0 \leq u < w$, $0 \leq v < h$).
+$$i = w \cdot v + u,$$
+given $0 \leq u < w$ and $0 \leq v < h$.
 
 For positions *outside* the image the result depends on the specified `OutOfBoundsStrategy`,
 implemented by the concrete subclasses of `GridIndexer2D`. For any coordinates $(u,v)$ outside the image bounds,
