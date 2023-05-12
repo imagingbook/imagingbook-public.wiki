@@ -159,4 +159,5 @@ import imagingbook.common.image.interpolation.InterpolationMethod;
 internal `float` arrays. In contrast to `PixelPack`, `ImageAccessor` does not duplicate any data
 but reads and writes the original `ImageProcessor` pixel data directly.
 * [`GridIndexer2D`](GridIndexer2D)
-* [`ImageAccessor`](ImageAccessor)
+* [`OutOfBoundsStrategy`](OutOfBoundsStrategy)
+* [`InterpolationMethod`](InterpolationMethod)
