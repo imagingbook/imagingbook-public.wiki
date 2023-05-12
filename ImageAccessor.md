@@ -1,7 +1,7 @@
 ## Purpose
 
 An **image accessor** is a wrapper around some `ImageProcessor` object that provides unified (read and write) access
-to its pixels values. This abstract class defines unified access methods to all 4 types of images available in
+to its pixels values. This abstract class defines *uniform* access to all 4 types of images available in
 ImageJ: 
 
 * `ByteProcessor` (8-bit unsigned integer, scalar-valued), 
@@ -21,7 +21,7 @@ and [`InterpolationMethod`](InterpolationMethod).
    * `ScalarAccessor` (abstract)
        * `ByteAccessor`
        * `ShortAccessor`
-       * `Floatccessor`
+       * `FloatAccessor`
    * `VectorAccessor` (abstract)
        * `RgbAccessor`
 
@@ -31,7 +31,7 @@ A generic `ImageAccessor` is created, e.g., using the static method
 ```java
 ImageAccessor create(ImageProcessor ip)
 ```
-which returns, depending upon the concrete type of `ip`, returns an instance of
+which, depending upon the concrete type of `ip`, returns an instance of
 `ByteAccessor`, `ShortAccessor`, `FloatAccessor` or `RgbAccessor`, respectively.
 In this case, the default `OutOfBoundsStrategy` and `InterpolationMethod` are
 used. Both can be specified explicitly using method
@@ -59,14 +59,14 @@ returns the **interpolated** pixel value for the continuous position `x` and `y`
 
 ### Writing Pixels
 
-Image pixels can be modified using method
+Pixel values can be modified using method
 ```java
 void setPix(int u, int v, float[] val)
 ```
 The supplied `float` array `val` must contain a single element for scalar-valued images or 
 3 elements for color images. 
 Pixel values are automatically clamped to the permissible range.
-Writing to coordinates outside the image has no effect and does not raise an error.
+Writing to coordinates outside the image has no effect and also does not raise an error.
 
 
 ### Scalar Accessors
