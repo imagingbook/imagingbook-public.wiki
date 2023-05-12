@@ -154,6 +154,9 @@ import imagingbook.common.image.interpolation.InterpolationMethod;
 
 ## See Also
 
-A related concept for providing unified access to images is [PixelPack](PixelPack), which copies all pixel data to
+
+* A related concept for providing unified access to images is [PixelPack](PixelPack), which copies all pixel data to
 internal `float` arrays. In contrast to `PixelPack`, `ImageAccessor` does not duplicate any data
 but reads and writes the original `ImageProcessor` pixel data directly.
+* [`GridIndexer2D`](GridIndexer2D)
+* [`ImageAccessor`](ImageAccessor)
